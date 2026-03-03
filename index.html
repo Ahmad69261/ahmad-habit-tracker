@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ahmad Habit Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+    text-align: center;
+    padding: 20px;
+}
+h1 {
+    color: #333;
+}
+input {
+    padding: 10px;
+    width: 70%;
+    margin: 10px;
+}
+button {
+    padding: 10px 15px;
+    background: #2c7be5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+li {
+    background: white;
+    margin: 8px;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+</style>
+</head>
+<body>
+
+<h1>🔥 Ahmad's Habit & Task Tracker</h1>
+
+<input type="text" id="taskInput" placeholder="Enter new task or habit">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+    var input = document.getElementById("taskInput");
+    var taskText = input.value;
+
+    if(taskText === "") return;
+
+    var li = document.createElement("li");
+    li.innerHTML = taskText + 
+    "<span onclick='completeTask(this)' style='cursor:pointer;'>✔</span>";
+
+    document.getElementById("taskList").appendChild(li);
+
+    saveData();
+    input.value = "";
+}
+
+function completeTask(element) {
+    element.parentElement.classList.toggle("completed");
+    saveData();
+}
+
+function saveData() {
+    localStorage.setItem("data", document.getElementById("taskList").innerHTML);
+}
+
+function showData() {
+    document.getElementById("taskList").innerHTML = localStorage.getItem("data");
+}
+showData();
+</script>
+
+</body>
+</html>
